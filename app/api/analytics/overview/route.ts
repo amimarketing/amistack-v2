@@ -88,7 +88,7 @@ export async function GET(req: Request) {
 
     // Calculate conversion rate
     const conversionRate = totalContacts > 0 
-      ? ((contactsByStatus.find(s => s.status === 'active')?._count || 0) / totalContacts * 100).toFixed(2)
+      ? ((contactsByStatus.find((s: { status: string; _count: number }) => s.status === 'active')?._count || 0) / totalContacts * 100).toFixed(2)
       : '0.00'
 
     // Average lead score
